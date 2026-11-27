@@ -2,13 +2,13 @@ const c = document.getElementById('canvas');
 const x = c.getContext('2d');
 const fInp = document.getElementById('imgFile');
 let oImg = null, wImg = null, ok = false, rat = 1;
-let bgC = null, frm = false, rot = 0, fh = 1, fv = 1, fl = 'none', nBg = false, tm = null;
+let bgC = null, frm = false, rot = 0, fh = 1, fv = 1, fl = 'none', nBg = false;
 
-document.getElementById('pickBtn').onclick = function() { fInp.click(); };
-document.getElementById('newBtn').onclick = function() { fInp.click(); };
+document.getElementById('pickBtn').addEventListener('click', function() { fInp.click(); });
+document.getElementById('newBtn').addEventListener('click', function() { fInp.click(); });
 
-fInp.onchange = function() {
-    const file = fInp.files.item(0);
+fInp.addEventListener('change', function() {
+    const file = fInp.files[0];
     if (!file) return;
     const r = new FileReader();
     r.onload = function(e) {
@@ -25,7 +25,7 @@ fInp.onchange = function() {
         im.src = e.target.result;
     };
     r.readAsDataURL(file);
-};
+});
 
 function draw() {
     if (!ok || !wImg) return;
@@ -142,11 +142,6 @@ function applyCustomDimensions() {
 
 function dlImg() {
     if (!ok) return alert("Select an image first!");
-    if (window.AndroidAds && window.AndroidAds.showRewardedAd) { window.AndroidAds.showRewardedAd(); return; }
-    saveFile();
-}
-
-function saveFile() {
     const fmt = document.getElementById('fmtSel').value;
     const q = parseInt(document.getElementById('qInp').value) / 100;
     const ext = fmt === 'image/png' ? 'png' : (fmt === 'image/webp' ? 'webp' : 'jpg');
