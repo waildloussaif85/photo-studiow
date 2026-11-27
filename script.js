@@ -47,21 +47,21 @@ function draw() {
     let br = parseInt(document.getElementById('brInp').value) * 2.55;
     let ct = parseInt(document.getElementById('ctInp').value);
     let fac = (259 * (ct + 255)) / (255 * (259 - ct));
-    let r0 = d.at(0), g0 = d.at(1), b0 = d.at(2);
+    let r0 = d[0], g0 = d[1], b0 = d[2];
 
     for (let i = 0; i < d.length; i += 4) {
-        let r = d.at(i), g = d.at(i + 1), b = d.at(i + 2);
+        let r = d[i], g = d[i + 1], b = d[i + 2];
         if (nBg && (Math.abs(r - r0) + Math.abs(g - g0) + Math.abs(b - b0) < tol)) {
-            Reflect.set(d, i + 3, 0); continue;
+            d[i + 3] = 0; continue;
         }
         r = fac * (r - 128) + 128 + br; g = fac * (g - 128) + 128 + br; b = fac * (b - 128) + 128 + br;
         if (fl === 'bw') r = g = b = 0.299 * r + 0.587 * g + 0.114 * b;
         else if (fl === 'sepia') { let tr = 0.393*r+0.769*g+0.189*b, tg = 0.349*r+0.686*g+0.168*b, tb = 0.272*r+0.534*g+0.131*b; r=tr; g=tg; b=tb; }
         else if (fl === 'invert') { r = 255 - r; g = 255 - g; b = 255 - b; }
         else if (fl === 'warm') { r += 25; g += 8; b -= 20; }
-        Reflect.set(d, i, Math.min(255, Math.max(0, r)));
-        Reflect.set(d, i + 1, Math.min(255, Math.max(0, g)));
-        Reflect.set(d, i + 2, Math.min(255, Math.max(0, b)));
+        d[i] = Math.min(255, Math.max(0, r));
+        d[i + 1] = Math.min(255, Math.max(0, g));
+        d[i + 2] = Math.min(255, Math.max(0, b));
     }
     x.putImageData(id, 0, 0);
 
@@ -85,6 +85,7 @@ function draw() {
     const kb = Math.max(1, Math.round((c.toDataURL(fmt, q).length * 3) / 4 / 1024));
     document.getElementById('infoBar').textContent = c.width + ' × ' + c.height + ' px | ' + kb + ' KB';
 }
+
 function goSec(id) { document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); }
 function remBg() { if (!ok) return; nBg = !nBg; if (nBg) document.getElementById('fmtSel').value = 'image/png'; draw(); }
 function setBg() { if (!ok) return; bgC = document.getElementById('bgColInp').value; draw(); }
@@ -142,35 +143,7 @@ function applyCustomDimensions() {
 function dlImg() {
     if (!ok) return alert("Select an image first!");
     if (window.AndroidAds && window.AndroidAds.showRewardedAd) { window.AndroidAds.showRewardedAd(); return; }
-    const box = document.getElementById('adBox'), txt = document.getElementById('adSec'), btn = document.getElementById('adBtn');
-    let s = 15;
-    box.style.display = 'flex';
-    btn.disabled = true;
-    btn.style.background = '#475569';
-    btn.style.cursor = 'not-allowed';
-    txt.textContent = '⏳ Please wait ' + s + 's...';
-    btn.textContent = 'Wait ' + s + 's...';
-    btn.onclick = null;
-
-    if (tm) clearInterval(tm);
-    tm = setInterval(function() {
-        s--;
-        if (s > 0) {
-            txt.textContent = '⏳ Please wait ' + s + 's...';
-            btn.textContent = 'Wait ' + s + 's...';
-        } else {
-            clearInterval(tm);
-            txt.textContent = '✅ Ready to Save!';
-            btn.disabled = false;
-            btn.style.background = '#10b981';
-            btn.style.cursor = 'pointer';
-            btn.textContent = '⬇️ Save Image Now';
-            btn.onclick = function() {
-                saveFile();
-                box.style.display = 'none';
-            };
-        }
-    }, 1000);
+    saveFile();
 }
 
 function saveFile() {
@@ -207,7 +180,7 @@ document.getElementById('brInp').oninput = function() { document.getElementById(
 document.getElementById('ctInp').oninput = function() { document.getElementById('ctTxt').textContent = this.value; draw(); };
 document.getElementById('qInp').oninput = function() { document.getElementById('qTxt').textContent = this.value + '%'; draw(); };
 document.getElementById('fmtSel').onchange = draw;
-document.getElementById('watermarkInput').oninput = draw;
+document.getElementById('wmInp').oninput = draw;
 document.getElementById('wmCol').oninput = draw;
 document.getElementById('wmPos').onchange = draw;
 
