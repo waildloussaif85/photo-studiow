@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PixelForge Studio - Free Online Photo Editor & Background Remover</title>
-    <meta name="description" content="PixelForge Studio is a fast, free, and 100% private online photo editor. Remove backgrounds, crop, apply filters, and add text directly in your browser.">
-    <link rel="stylesheet" href="style.css?v=5">
+    <title>PixelForge Studio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0f172a">
     <meta name="google-site-verification" content="p0NioKA7wW5JZRPKy_MoJvdr9eoPQDhl0fSfHpALkbc" />
     <script async src="https://googlesyndication.com" crossorigin="anonymous"></script>
@@ -132,27 +132,30 @@
         </aside>
     </div>
 
-    <div style="max-width:900px; margin:30px auto; padding:25px; background:#1e293b; border-radius:12px; color:#cbd5e1; font-family:sans-serif; line-height:1.7; border:1px solid #334155; font-size:15px;">
-        <h2 style="color:#fff; margin-top:0; border-bottom:1px solid #334155; padding-bottom:10px;">About PixelForge Studio – Free Online Photo Editor</h2>
-        <p>
-            <strong>PixelForge Studio</strong> is a fast, lightweight, and privacy-focused online photo editor that works directly in your web browser. Unlike traditional cloud-based image editors that require uploading your personal files to external servers, our tool processes every edit locally on your device. This ensures instant performance, zero waiting times, and 100% data privacy.
-        </p>
+    <footer style="max-width:900px; margin:25px auto; padding:20px; background:#1e293b; border-radius:12px; color:#cbd5e1; font-family:sans-serif; line-height:1.7; border:1px solid #334155; font-size:14px;">
+        <h3 style="color:#fff; margin-top:0; font-size:18px;">About PixelForge Studio – Free Online Photo Editor</h3>
+        <p style="margin:8px 0;">PixelForge Studio is a fast, free, and 100% private online photo editor. Edit your images directly in your browser without uploading your personal photos to any server. Remove backgrounds in one click, crop for social media, apply color filters, and add custom text overlays instantly.</p>
+        <p style="margin:8px 0;"><strong>Supported Formats:</strong> JPG, PNG (with transparent background), and WEBP. Works smoothly on mobile phones and desktop browsers with zero registration required.</p>
+        <hr style="border-color:#334155; margin:15px 0;">
+        <div style="text-align:center; margin-bottom:10px;">
+            <a href="about.html" style="color:#60a5fa; margin:0 10px; text-decoration:none; font-weight:bold;">About Us</a> |
+            <a href="privacy.html" style="color:#60a5fa; margin:0 10px; text-decoration:none; font-weight:bold;">Privacy Policy</a> |
+            <a href="terms.html" style="color:#60a5fa; margin:0 10px; text-decoration:none; font-weight:bold;">Terms of Use</a> |
+            <a href="contact.html" style="color:#60a5fa; margin:0 10px; text-decoration:none; font-weight:bold;">Contact Us</a>
+        </div>
+        <p style="font-size:12px; color:#94a3b8; margin:0; text-align:center;">© 2026 PixelForge Studio. All rights reserved.</p>
+    </footer>
 
-        <h3 style="color:#fff; margin-top:22px;">How to Edit Your Photos Online in 4 Easy Steps</h3>
-        <ul style="padding-left:20px;">
-            <li><strong>1. Upload Your Image:</strong> Click the <em>Select Image</em> button to load any JPG, PNG, or WEBP file from your smartphone or computer.</li>
-            <li><strong>2. Auto Remove Background:</strong> Use our one-click background remover to isolate subjects cleanly. Adjust the <em>Sensitivity</em> slider to fine-tune edges around complex shapes.</li>
-            <li><strong>3. Crop & Apply Filters:</strong> Resize your image for social media platforms using the <em>Crop</em> tool, or enhance lighting and colors with built-in <em>Filters</em>.</li>
-            <li><strong>4. Add Custom Text & Export:</strong> Overlay custom watermarks or captions using the <em>Text</em> tool and download your finished high-resolution image immediately.</li>
-        </ul>
+    <div id="adBox" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.95); z-index:9999; align-items:center; justify-content:center; padding:20px;">
+        <div style="background:#1e293b; border:1px solid #3b82f6; border-radius:15px; width:100%; max-width:380px; padding:20px; text-align:center;">
+            <p id="adSec" style="color:#fbbf24; font-weight:bold; margin-bottom:10px;">⏳ Please wait 15s...</p>
+            <div style="min-height:120px; background:#0f172a; border:1px dashed #475569; border-radius:10px; display:flex; align-items:center; justify-content:center; margin-bottom:15px; color:#94a3b8; font-size:14px;">
+                Preparing your image...
+            </div>
+            <button type="button" id="adBtn" disabled style="width:100%; padding:12px; border:none; border-radius:10px; background:#475569; color:#fff; font-weight:bold;">Wait 15s...</button>
+        </div>
+    </div>
 
-        <h3 style="color:#fff; margin-top:22px;">Choosing the Right Image Format (JPG vs. PNG vs. WEBP)</h3>
-        <p>
-            Selecting the proper file format helps balance image quality and file size. Use <strong>PNG</strong> when you remove a background and need a transparent layer for logos or thumbnails. Choose <strong>JPG</strong> for standard photography with smaller file sizes, and opt for <strong>WEBP</strong> for modern websites requiring fast page loading speeds without losing visual clarity.
-        </p>
-
-        <h3 style="color:#fff; margin-top:22px;">Frequently Asked Questions (FAQ)</h3>
-        <p><strong style="color:#fff;">Are my photos uploaded to a server?</strong><br>
-        No. All image processing happens directly inside your browser using local memory. Your photos never leave your device.</p>
-        
-        <p><strong style="color:#fff;">Is PixelForge Studio completely free to use?</strong><br>
+    <script src="script.js"></script>
+</body>
+</html>
